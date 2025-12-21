@@ -1,0 +1,156 @@
+/* Expense Tracker - Design Tokens */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Brand core (theme independent) ---- */
+  --brand-green-500: #2f5d50;
+  --brand-green-600: #26483f;
+  --brand-green-400: #3f8f6b;
+  --brand-tan-500: #b98b4e;
+  --brand-tan-600: #a1783f;
+
+  /* ---- Surfaces ---- */
+  --color-bg: #f6f1e7;
+  --color-surface: #fffcf5;
+  --color-surface-elevated: #fffef9;
+  --color-surface-sunken: #efe8d8;
+
+  /* ---- Text ---- */
+  --color-text-primary: #2b2621;
+  --color-text-secondary: #6b6154;
+  --color-text-muted: #948a79;
+  --color-text-on-brand: #fdf9f0;
+
+  /* ---- Borders / dividers ---- */
+  --color-border: #e4dcc9;
+  --color-border-strong: #d5c9ac;
+
+  /* ---- Roles ---- */
+  --color-primary: var(--brand-green-500);
+  --color-primary-hover: var(--brand-green-600);
+  --color-primary-soft: #e4ede9;
+  --color-secondary: var(--brand-tan-500);
+  --color-secondary-hover: var(--brand-tan-600);
+  --color-secondary-soft: #f3e7d3;
+
+  --color-success: #3f8f6b;
+  --color-success-soft: #e3f0e9;
+  --color-warning: #c97a2b;
+  --color-warning-soft: #f7e8d7;
+  --color-danger: #b8493b;
+  --color-danger-soft: #f6e2de;
+
+  --color-focus: #1f6f5c;
+
+  /* ---- Shadows ---- */
+  --shadow-color: 30 26 20;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-md: 0 6px 16px -4px rgb(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 20px 44px -12px rgb(var(--shadow-color) / 0.22);
+
+  /* ---- Chart palette (kept in sync with brand, zero purple) ---- */
+  --chart-1: #2f5d50;
+  --chart-2: #b98b4e;
+  --chart-3: #6c8c8a;
+  --chart-4: #c97a2b;
+  --chart-5: #8a9a5b;
+  --chart-6: #b8493b;
+  --chart-7: #5b7c99;
+  --chart-8: #9c8465;
+  --chart-grid: rgba(43, 38, 33, 0.08);
+
+  /* ---- Typography ---- */
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: 3.25rem;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.75rem;
+  --space-8: 3.5rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+
+  --header-height: 72px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #1c1a17;
+  --color-surface: #242119;
+  --color-surface-elevated: #2b2720;
+  --color-surface-sunken: #17150f;
+
+  --color-text-primary: #ede6d9;
+  --color-text-secondary: #b3a893;
+  --color-text-muted: #857c6c;
+  --color-text-on-brand: #10140f;
+
+  --color-border: #3a352b;
+  --color-border-strong: #4a4436;
+
+  --color-primary: #5fa98a;
+  --color-primary-hover: #7bc3a4;
+  --color-primary-soft: #223028;
+  --color-secondary: #d9a661;
+  --color-secondary-hover: #e6bb80;
+  --color-secondary-soft: #332a1c;
+
+  --color-success: #5fa98a;
+  --color-success-soft: #1f2f27;
+  --color-warning: #e0a458;
+  --color-warning-soft: #332a1a;
+  --color-danger: #e08370;
+  --color-danger-soft: #362320;
+
+  --color-focus: #7bc3a4;
+
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.4);
+  --shadow-md: 0 8px 20px -6px rgb(var(--shadow-color) / 0.45);
+  --shadow-lg: 0 24px 48px -14px rgb(var(--shadow-color) / 0.55);
+
+  --chart-1: #5fa98a;
+  --chart-2: #d9a661;
+  --chart-3: #8fb0ae;
+  --chart-4: #e0a458;
+  --chart-5: #aebf85;
+  --chart-6: #e08370;
+  --chart-7: #85a6c2;
+  --chart-8: #baa98a;
+  --chart-grid: rgba(237, 230, 217, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

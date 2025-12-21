@@ -1,0 +1,124 @@
+/* Expense Tracker - First-run onboarding */
+
+.onboarding {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  background: radial-gradient(
+    circle at top left,
+    var(--color-primary-soft),
+    var(--color-bg) 60%
+  );
+}
+
+.onboarding-panel {
+  width: min(480px, 100%);
+  max-height: min(680px, 92vh);
+  overflow-y: auto;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  animation: expense-tracker-pop var(--duration-slow) var(--ease-standard) both;
+}
+
+.onboarding-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-bottom: var(--space-5);
+}
+
+.onboarding-brand .brand-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.onboarding-brand .brand-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.onboarding-progress {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.onboarding-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    width var(--duration-base) var(--ease-standard);
+}
+
+.onboarding-dot.is-active {
+  background: var(--color-primary);
+  width: 22px;
+  border-radius: var(--radius-pill);
+}
+
+.onboarding-dot.is-complete {
+  background: var(--color-primary);
+}
+
+.onboarding-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: center;
+  animation: expense-tracker-fade-up var(--duration-base) var(--ease-standard) both;
+}
+
+.onboarding-step[data-step="1"],
+.onboarding-step[data-step="2"] {
+  text-align: left;
+}
+
+.onboarding-step h1 {
+  font-size: var(--fs-2xl);
+}
+
+.onboarding-step h2 {
+  font-size: var(--fs-xl);
+}
+
+.onboarding-lede {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+.onboarding-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.onboarding-actions--single {
+  justify-content: center;
+}
+
+.form-field-optional {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-size: var(--fs-xs);
+}
+
+@media (max-width: 480px) {
+  .onboarding-panel {
+    padding: var(--space-6) var(--space-4) var(--space-5);
+  }
+}

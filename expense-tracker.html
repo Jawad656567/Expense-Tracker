@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <meta
+      name="description"
+      content="Record daily expenses, set a monthly budget and see where your money goes. Your data stays in your browser."
+    />
+    <meta name="theme-color" content="#2f5d50" />
+
+    <meta property="og:title" content="Expense Tracker" />
+    <meta
+      property="og:description"
+      content="A calm, premium personal expense tracker built with vanilla JavaScript."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/expense-tracker-icon.svg" />
+
+    <!-- Google Fonts: Fraunces (display), Manrope (UI/body), IBM Plex Mono (data/ledger) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="styles/expense-tracker.css" />
+
+    <script src="scripts/initial-theme.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="#main-content" aria-label="Expense Tracker home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img" aria-hidden="true">
+              <path
+                d="M14.5 6C10 6 6.5 10.2 7.4 14.9c.5 2.6 2.2 4.5 3.9 6.3 2.1 2.3 4.2 4.6 4.2 7.9 0 2.7-1.7 4.6-4 5.7-.7.3-.6 1.3.2 1.4 6.6.9 12.7-2.6 15.6-8.1 2.6-4.9 2.6-11.2-.4-16C24.6 8 19.7 6 14.5 6z"
+                fill="var(--color-primary)"
+              ></path>
+              <path
+                d="M14.7 9.4c-3 0-5.2 2.7-4.6 5.6.3 1.6 1.5 2.9 2.6 4.1 1.8 1.9 3.5 3.9 3.3 6.6-.1 1.6-1 2.9-2.3 3.7 3.9-.2 7.3-2.5 9-6 1.7-3.4 1.4-7.6-.9-10.7-1.8-2.4-4.4-3.3-7.1-3.3z"
+                fill="var(--color-secondary)"
+                opacity="0.55"
+              ></path>
+            </svg>
+          </span>
+          <span class="brand-name">Expense Tracker</span>
+        </a>
+
+        <div class="site-header-actions">
+          <button type="button" id="loadSampleBtn" class="btn btn--ghost">
+            <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+            <span id="loadSampleBtnLabel">Load Sample Data</span>
+          </button>
+          <button
+            type="button"
+            id="settingsBtn"
+            class="icon-btn"
+            aria-label="Open profile and settings"
+          >
+            <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Switch to dark mode"
+          >
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="addExpenseBtn" class="btn btn--primary">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Expense</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sample-banner" id="sampleBanner" hidden role="status">
+      <i class="fa-solid fa-flask" aria-hidden="true"></i>
+      <span id="sampleBannerText"
+        >Sample data active - automatically removing in 10s</span
+      >
+    </div>
+
+    <main id="main-content" class="app-shell">
+      <section
+        class="dash-header animate-in"
+        aria-label="Personalized greeting"
+      >
+        <div class="dash-header-text">
+          <p class="dash-header-eyebrow" id="periodLabel">This month</p>
+          <h1 class="dash-header-greeting" id="greetingText">Welcome back</h1>
+        </div>
+        <div class="dash-header-currency" id="currencyIndicator">
+          <i class="fa-solid fa-coins" aria-hidden="true"></i>
+          <span>
+            <span class="dash-header-currency-label">Primary Currency</span>
+            <span class="dash-header-currency-value" id="currencyIndicatorValue"
+              >PKR - Pakistani Rupee</span
+            >
+          </span>
+        </div>
+      </section>
+
+      <section class="summary animate-in" aria-label="Financial summary">
+        <article class="summary-card summary-card--hero">
+          <p class="summary-card-label">
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i> Total Expenses
+          </p>
+          <p class="summary-card-value" id="totalExpensesValue">$0.00</p>
+          <p class="summary-card-meta" id="totalExpensesMeta">
+            Across 0 expenses
+          </p>
+        </article>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <p class="summary-card-label">
+              <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+              Average Expense
+            </p>
+            <p
+              class="summary-card-value summary-card-value--sm"
+              id="averageExpenseValue"
+            >
+              $0.00
+            </p>
+          </article>
+          <article class="summary-card">
+            <p class="summary-card-label">
+              <i class="fa-solid fa-receipt" aria-hidden="true"></i> Number of
+              Expenses
+            </p>
+            <p
+              class="summary-card-value summary-card-value--sm"
+              id="expenseCountValue"
+            >
+              0
+            </p>
+          </article>
+          <article class="summary-card">
+            <p class="summary-card-label">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i> Top Category
+            </p>
+            <p
+              class="summary-card-value summary-card-value--sm"
+              id="topCategoryValue"
+            >
+              &mdash;
+            </p>
+          </article>
+          <article
+            class="summary-card summary-card--budget"
+            id="budgetCard"
+            hidden
+          >
+            <p class="summary-card-label">
+              <i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Monthly
+              Budget
+            </p>
+            <p
+              class="summary-card-value summary-card-value--sm"
+              id="budgetRemainingValue"
+            >
+              $0.00
+            </p>
+            <p class="budget-card-status" id="budgetStatusLabel">remaining</p>
+            <div class="budget-progress">
+              <div
+                class="budget-progress-bar"
+                id="budgetProgressBar"
+                style="width: 0%"
+              ></div>
+            </div>
+            <p class="budget-progress-caption" id="budgetProgressCaption">
+              0% of budget used
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="toolbar animate-in"
+        aria-label="Search and filter expenses"
+      >
+        <div class="field field--search">
+          <i
+            class="fa-solid fa-magnifying-glass field-icon"
+            aria-hidden="true"
+          ></i>
+          <input
+            type="search"
+            id="searchInput"
+            class="field-input"
+            placeholder="Search by name or category"
+            aria-label="Search expenses"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="field-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="field field--select" id="categoryFilterField">
+          <select
+            id="categoryFilter"
+            class="field-input"
+            aria-label="Filter by category"
+          >
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="field field--select" id="sortSelectField">
+          <select
+            id="sortSelect"
+            class="field-input"
+            aria-label="Sort expenses"
+          >
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="highest">Highest amount</option>
+            <option value="lowest">Lowest amount</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section
+          class="panel expense-panel animate-in"
+          aria-label="Expense list"
+        >
+          <div class="panel-header">
+            <h2>Expenses</h2>
+            <span class="panel-count" id="visibleCountBadge">0 shown</span>
+          </div>
+          <div class="table-wrap" id="tableWrap">
+            <table class="expense-table" id="expenseTable">
+              <thead>
+                <tr>
+                  <th scope="col">Expense</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="expense-table-amount-col">Amount</th>
+                  <th scope="col" class="expense-table-actions-col">
+                    <span class="sr-only">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden></div>
+          </div>
+        </section>
+
+        <aside class="panel analytics-panel animate-in" aria-label="Analytics">
+          <div class="panel-header">
+            <h2>Analytics</h2>
+          </div>
+
+          <div class="recent-expenses" id="recentExpensesBlock" hidden>
+            <div class="recent-expenses-header">
+              <h3>Recent Expenses</h3>
+              <a
+                href="#tableWrap"
+                class="recent-expenses-view-all"
+                id="viewAllExpensesLink"
+                >View all</a
+              >
+            </div>
+            <ul class="recent-expenses-list" id="recentExpensesList"></ul>
+          </div>
+
+          <div class="chart-block">
+            <h3>Spending by Category</h3>
+            <div class="chart-frame">
+              <canvas
+                id="categoryChart"
+                role="img"
+                aria-label="Doughnut chart of spending by category"
+              ></canvas>
+            </div>
+          </div>
+          <div class="chart-block">
+            <h3>Spending Over Time</h3>
+            <div class="chart-frame">
+              <canvas
+                id="timeChart"
+                role="img"
+                aria-label="Line chart of spending over time"
+              ></canvas>
+            </div>
+          </div>
+          <div
+            class="insights"
+            id="insightsList"
+            aria-label="Spending insights"
+          ></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Expense Tracker &mdash; a frontend expense tracker built with vanilla JavaScript.
+        Data stays in your browser.
+      </p>
+      <p>
+        <a href="./pages/privacy.html">Privacy Policy</a> &middot;
+        <a href="./pages/terms.html">Terms of Service</a>
+      </p>
+    </footer>
+
+    <!-- Add expense drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+    <aside
+      class="drawer"
+      id="expenseDrawer"
+      aria-hidden="true"
+      aria-labelledby="drawerTitle"
+    >
+      <form id="expenseForm" class="expense-form" novalidate>
+        <div class="drawer-header">
+          <h2 id="drawerTitle">
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i> Add Expense
+          </h2>
+          <button
+            type="button"
+            class="icon-btn"
+            id="closeDrawerBtn"
+            aria-label="Close form"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="form-field" id="nameField">
+            <label for="expenseName">Expense name</label>
+            <input
+              id="expenseName"
+              name="name"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+            />
+            <p class="form-error" id="expenseNameError" role="alert"></p>
+          </div>
+
+          <div class="form-field" id="amountField">
+            <label for="expenseAmount">Amount</label>
+            <div class="amount-input">
+              <span aria-hidden="true" id="expenseAmountSymbol">$</span>
+              <input
+                id="expenseAmount"
+                name="amount"
+                type="text"
+                inputmode="decimal"
+                placeholder="0.00"
+              />
+            </div>
+            <p class="form-error" id="expenseAmountError" role="alert"></p>
+          </div>
+
+          <div class="form-field" id="categoryField">
+            <label for="expenseCategory">Category</label>
+            <select id="expenseCategory" name="category">
+              <option value="">Select a category&hellip;</option>
+            </select>
+            <p class="form-error" id="expenseCategoryError" role="alert"></p>
+          </div>
+
+          <div class="form-field" id="dateField">
+            <label for="expenseDate">Date</label>
+            <input id="expenseDate" name="date" type="date" />
+            <p class="form-error" id="expenseDateError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn btn--ghost" id="cancelExpenseBtn">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn--primary" id="submitExpenseBtn">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Expense</span>
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Profile & settings drawer -->
+    <div class="drawer-overlay" id="settingsDrawerOverlay" hidden></div>
+    <aside
+      class="drawer"
+      id="settingsDrawer"
+      aria-hidden="true"
+      aria-labelledby="settingsDrawerTitle"
+    >
+      <form id="settingsForm" class="expense-form" novalidate>
+        <div class="drawer-header">
+          <h2 id="settingsDrawerTitle">
+            <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Profile
+            &amp; Settings
+          </h2>
+          <button
+            type="button"
+            class="icon-btn"
+            id="closeSettingsBtn"
+            aria-label="Close"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="form-field" id="settingsNameField">
+            <label for="settingsName">Name</label>
+            <input
+              id="settingsName"
+              name="name"
+              type="text"
+              maxlength="60"
+              autocomplete="name"
+            />
+            <p class="form-error" id="settingsNameError" role="alert"></p>
+          </div>
+
+          <div class="form-field" id="settingsCurrencyField">
+            <label for="settingsCurrency">Primary currency</label>
+            <select id="settingsCurrency" name="currency"></select>
+            <p class="form-error" id="settingsCurrencyError" role="alert"></p>
+          </div>
+
+          <div class="form-field" id="settingsGenderField">
+            <label for="settingsGender">Gender</label>
+            <select id="settingsGender" name="gender">
+              <option value="Prefer not to say">Prefer not to say</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-binary">Non-binary</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="settingsAgeField">
+            <label for="settingsAge"
+              >Age <span class="form-field-optional">(optional)</span></label
+            >
+            <input
+              id="settingsAge"
+              name="age"
+              type="number"
+              min="13"
+              max="120"
+              placeholder="e.g. 28"
+            />
+            <p class="form-error" id="settingsAgeError" role="alert"></p>
+          </div>
+
+          <div class="form-field" id="settingsBudgetField">
+            <label for="settingsBudget"
+              >Monthly budget
+              <span class="form-field-optional">(optional)</span></label
+            >
+            <div class="amount-input">
+              <span aria-hidden="true" id="settingsBudgetSymbol">Rs</span>
+              <input
+                id="settingsBudget"
+                name="monthlyBudget"
+                type="text"
+                inputmode="decimal"
+                placeholder="0.00"
+              />
+            </div>
+            <p class="form-error" id="settingsBudgetError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn btn--ghost" id="cancelSettingsBtn">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn--primary" id="saveSettingsBtn">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Delete confirmation -->
+    <div class="confirm-overlay" id="confirmOverlay" hidden></div>
+    <div
+      class="confirm-dialog"
+      id="confirmDialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirmTitle"
+      aria-hidden="true"
+    >
+      <i
+        class="fa-solid fa-triangle-exclamation confirm-dialog-icon"
+        aria-hidden="true"
+      ></i>
+      <h2 id="confirmTitle">Delete this expense?</h2>
+      <p id="confirmMessage">This action can&rsquo;t be undone.</p>
+      <div class="confirm-dialog-actions">
+        <button type="button" class="btn btn--ghost" id="confirmCancelBtn">
+          Cancel
+        </button>
+        <button type="button" class="btn btn--danger" id="confirmDeleteBtn">
+          <i class="fa-solid fa-trash" aria-hidden="true"></i>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Load sample data confirmation -->
+    <div class="confirm-overlay" id="sampleConfirmOverlay" hidden></div>
+    <div
+      class="confirm-dialog confirm-dialog--wide"
+      id="sampleConfirmDialog"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="sampleConfirmTitle"
+      aria-hidden="true"
+    >
+      <i
+        class="fa-solid fa-circle-info confirm-dialog-icon confirm-dialog-icon--info"
+        aria-hidden="true"
+      ></i>
+      <h2 id="sampleConfirmTitle">Load Sample Data?</h2>
+      <p>
+        This will add temporary mock expenses to your dashboard for testing and
+        demonstration purposes.
+      </p>
+      <ul class="sample-confirm-points">
+        <li>
+          <i class="fa-solid fa-clock" aria-hidden="true"></i> Sample data is
+          temporary and will be automatically removed after 10 seconds.
+        </li>
+        <li>
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Your
+          existing personal expenses will not be deleted or overwritten.
+        </li>
+      </ul>
+      <div class="confirm-dialog-actions">
+        <button
+          type="button"
+          class="btn btn--ghost"
+          id="sampleConfirmCancelBtn"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="btn btn--primary"
+          id="sampleConfirmLoadBtn"
+        >
+          <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+          <span>Load Sample Data</span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="toast-region"
+      id="toastRegion"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <!-- First-run onboarding -->
+    <div class="onboarding" id="onboarding" hidden aria-hidden="true">
+      <div
+        class="onboarding-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="onboardingTitle"
+      >
+        <div class="onboarding-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img" aria-hidden="true">
+              <path
+                d="M14.5 6C10 6 6.5 10.2 7.4 14.9c.5 2.6 2.2 4.5 3.9 6.3 2.1 2.3 4.2 4.6 4.2 7.9 0 2.7-1.7 4.6-4 5.7-.7.3-.6 1.3.2 1.4 6.6.9 12.7-2.6 15.6-8.1 2.6-4.9 2.6-11.2-.4-16C24.6 8 19.7 6 14.5 6z"
+                fill="var(--color-primary)"
+              ></path>
+              <path
+                d="M14.7 9.4c-3 0-5.2 2.7-4.6 5.6.3 1.6 1.5 2.9 2.6 4.1 1.8 1.9 3.5 3.9 3.3 6.6-.1 1.6-1 2.9-2.3 3.7 3.9-.2 7.3-2.5 9-6 1.7-3.4 1.4-7.6-.9-10.7-1.8-2.4-4.4-3.3-7.1-3.3z"
+                fill="var(--color-secondary)"
+                opacity="0.55"
+              ></path>
+            </svg>
+          </span>
+          <span class="brand-name">Expense Tracker</span>
+        </div>
+
+        <div
+          class="onboarding-progress"
+          id="onboardingProgress"
+          aria-hidden="true"
+        >
+          <span class="onboarding-dot is-active" data-step="0"></span>
+          <span class="onboarding-dot" data-step="1"></span>
+          <span class="onboarding-dot" data-step="2"></span>
+        </div>
+
+        <form id="onboardingForm" novalidate>
+          <section class="onboarding-step is-active" data-step="0">
+            <h1 id="onboardingTitle">Welcome to Expense Tracker</h1>
+            <p class="onboarding-lede">
+              A calm, premium way to track your everyday spending. Setup takes
+              less than a minute.
+            </p>
+            <div class="onboarding-actions onboarding-actions--single">
+              <button type="button" class="btn btn--primary" data-next>
+                <span>Get Started</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <section class="onboarding-step" data-step="1" hidden>
+            <h2>Tell us about you</h2>
+            <p class="onboarding-lede">This personalizes your dashboard.</p>
+
+            <div class="form-field" id="onboardingNameField">
+              <label for="onboardingName">Your name</label>
+              <input
+                id="onboardingName"
+                name="name"
+                type="text"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="e.g. Ahmed"
+              />
+              <p class="form-error" id="onboardingNameError" role="alert"></p>
+            </div>
+
+            <div class="form-field" id="onboardingCurrencyField">
+              <label for="onboardingCurrency">Primary currency</label>
+              <select id="onboardingCurrency" name="currency"></select>
+              <p
+                class="form-error"
+                id="onboardingCurrencyError"
+                role="alert"
+              ></p>
+            </div>
+
+            <div class="onboarding-actions">
+              <button type="button" class="btn btn--ghost" data-back>
+                Back
+              </button>
+              <button type="button" class="btn btn--primary" data-next>
+                <span>Continue</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <section class="onboarding-step" data-step="2" hidden>
+            <h2>A few optional details</h2>
+            <p class="onboarding-lede">
+              Skip anything you&rsquo;d rather not share.
+            </p>
+
+            <div class="form-field" id="onboardingGenderField">
+              <label for="onboardingGender">Gender</label>
+              <select id="onboardingGender" name="gender">
+                <option value="Prefer not to say">Prefer not to say</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-binary">Non-binary</option>
+              </select>
+            </div>
+
+            <div class="form-field" id="onboardingAgeField">
+              <label for="onboardingAge"
+                >Age <span class="form-field-optional">(optional)</span></label
+              >
+              <input
+                id="onboardingAge"
+                name="age"
+                type="number"
+                min="13"
+                max="120"
+                placeholder="e.g. 28"
+              />
+              <p class="form-error" id="onboardingAgeError" role="alert"></p>
+            </div>
+
+            <div class="form-field" id="onboardingBudgetField">
+              <label for="onboardingBudget"
+                >Monthly budget
+                <span class="form-field-optional">(optional)</span></label
+              >
+              <div class="amount-input">
+                <span aria-hidden="true" id="onboardingBudgetSymbol">Rs</span>
+                <input
+                  id="onboardingBudget"
+                  name="monthlyBudget"
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="0.00"
+                />
+              </div>
+              <p class="form-error" id="onboardingBudgetError" role="alert"></p>
+            </div>
+
+            <div class="onboarding-actions">
+              <button type="button" class="btn btn--ghost" data-back>
+                Back
+              </button>
+              <button
+                type="submit"
+                class="btn btn--primary"
+                id="onboardingFinishBtn"
+              >
+                <span>Finish</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+        </form>
+      </div>
+    </div>
+
+    <!-- Chart.js (analytics) and Anime.js (summary count-up) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+    <script type="module" src="scripts/expense-tracker.js"></script>
+  </body>
+</html>

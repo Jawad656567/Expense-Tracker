@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - Expense Tracker</title>
+    <meta name="theme-color" content="#2f5d50" />
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/expense-tracker-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../styles/expense-tracker.css" />
+    <link rel="stylesheet" href="../styles/legal.css" />
+    <script src="../scripts/initial-theme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="../expense-tracker.html" aria-label="Expense Tracker home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img" aria-hidden="true">
+              <path
+                d="M14.5 6C10 6 6.5 10.2 7.4 14.9c.5 2.6 2.2 4.5 3.9 6.3 2.1 2.3 4.2 4.6 4.2 7.9 0 2.7-1.7 4.6-4 5.7-.7.3-.6 1.3.2 1.4 6.6.9 12.7-2.6 15.6-8.1 2.6-4.9 2.6-11.2-.4-16C24.6 8 19.7 6 14.5 6z"
+                fill="var(--color-primary)"
+              ></path>
+              <path
+                d="M14.7 9.4c-3 0-5.2 2.7-4.6 5.6.3 1.6 1.5 2.9 2.6 4.1 1.8 1.9 3.5 3.9 3.3 6.6-.1 1.6-1 2.9-2.3 3.7 3.9-.2 7.3-2.5 9-6 1.7-3.4 1.4-7.6-.9-10.7-1.8-2.4-4.4-3.3-7.1-3.3z"
+                fill="var(--color-secondary)"
+                opacity="0.55"
+              ></path>
+            </svg>
+          </span>
+          <span class="brand-name">Expense Tracker</span>
+        </a>
+        <div class="site-header-actions">
+          <a href="../expense-tracker.html" class="btn btn--ghost"
+            ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i
+            ><span>Back to app</span></a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="legal">
+      <article class="legal-panel">
+        <p class="legal-eyebrow">Legal</p>
+        <h1>Privacy Policy</h1>
+        <p class="legal-updated">Last updated: August 2026</p>
+
+        <p>
+          Expense Tracker is a local-first expense tracker. This policy explains,
+          plainly, what happens to your data.
+        </p>
+
+        <h2>The short version</h2>
+        <ul>
+          <li>
+            Your expenses, profile, and preferences are stored only in your
+            browser's Local Storage.
+          </li>
+          <li>
+            Expense Tracker has no server, no account system, and no database - there is
+            nothing for us to collect.
+          </li>
+          <li>
+            Nothing you enter is transmitted anywhere. Uninstalling Expense Tracker or
+            clearing your browser data deletes it permanently.
+          </li>
+        </ul>
+
+        <h2>What's stored, and where</h2>
+        <p>
+          Everything Expense Tracker saves lives in your browser's Local Storage, under a
+          handful of keys: your expense records, your profile (name, currency,
+          and the other details you provide during setup), your light/dark theme
+          choice, and, briefly, a record of whether temporary sample data is
+          active. None of this is sent to a server, because Expense Tracker doesn't have
+          one - it's a static, client-side application.
+        </p>
+
+        <h2>Sample data</h2>
+        <p>
+          The "Load Sample Data" feature reads a JSON file bundled with the app
+          itself (<code>assets/data/expense-tracker-sample-expenses.json</code>) - it is not
+          fetched from a remote server or third party. Sample entries are marked
+          internally so they can be automatically removed after a short
+          countdown, and they're treated exactly like your own data in terms of
+          storage: locally, in your browser, only.
+        </p>
+
+        <h2>Third-party resources</h2>
+        <p>
+          Expense Tracker loads a small number of resources from third-party content
+          delivery networks so it doesn't need a build step: Google Fonts
+          (typefaces), Font Awesome (icons), Chart.js (charts), and Anime.js
+          (the summary number animation). Loading these involves your browser
+          making a request to those providers' servers, which is standard for
+          any site using a CDN - Expense Tracker does not control what those providers do
+          with standard request data (such as your IP address) and encourages
+          you to review their respective privacy policies if that's a concern.
+        </p>
+
+        <h2>Cookies and tracking</h2>
+        <p>
+          Expense Tracker does not use cookies, analytics, fingerprinting, or any form of
+          tracking. There is no advertising in this app.
+        </p>
+
+        <h2>Your control over your data</h2>
+        <p>
+          Because everything lives in Local Storage, you're always in control:
+          clearing your browser's site data for Expense Tracker (or using
+          private/incognito browsing) removes everything instantly. There is no
+          account to delete and no request to file, because there is no copy of
+          your data anywhere but your own device.
+        </p>
+
+        <h2>Changes to this policy</h2>
+        <p>
+          If this policy changes, the "Last updated" date above will change with
+          it.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Expense Tracker &mdash; a frontend expense tracker built with vanilla JavaScript.
+        Data stays in your browser.
+      </p>
+      <p>
+        <a href="privacy.html">Privacy Policy</a> &middot;
+        <a href="terms.html">Terms of Service</a>
+      </p>
+    </footer>
+  </body>
+</html>

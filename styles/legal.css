@@ -1,0 +1,82 @@
+/* Expense Tracker - Legal pages  */
+
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-8);
+}
+
+.legal-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+  box-shadow: var(--shadow-sm);
+}
+
+.legal-eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-secondary-hover);
+  margin-bottom: var(--space-2);
+}
+
+.legal-panel h1 {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.legal-updated {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+  margin-bottom: var(--space-6);
+}
+
+.legal-panel h2 {
+  font-size: var(--fs-lg);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.legal-panel p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-3);
+}
+
+.legal-panel ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-4);
+}
+
+.legal-panel li {
+  margin-bottom: var(--space-2);
+}
+
+.legal-panel a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.legal-panel code {
+  font-family: var(--font-mono);
+  background: var(--color-surface-sunken);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+  .legal {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+  .legal-panel {
+    padding: var(--space-5);
+  }
+}

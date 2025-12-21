@@ -1,0 +1,180 @@
+/* Expense Tracker - Responsive rules */
+
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-header-inner {
+    padding: 0 var(--space-4);
+  }
+
+  .site-header-actions .btn {
+    padding: 0.625rem;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .site-header-actions .btn span {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: var(--space-4);
+    gap: var(--space-5);
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dash-header-currency {
+    width: 100%;
+  }
+
+  .summary-card-value {
+    font-size: var(--fs-2xl);
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .field,
+  .field--search {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .drawer {
+    width: 100%;
+  }
+
+  /* Table -> stacked cards */
+  .expense-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .expense-table,
+  .expense-table tbody,
+  .expense-table tr,
+  .expense-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .expense-table tbody tr {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin: 0 var(--space-4) var(--space-3);
+    padding: var(--space-2) 0;
+    width: calc(100% - 2 * var(--space-4));
+  }
+
+  .expense-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    text-align: right;
+  }
+
+  .expense-table td::before {
+    content: attr(data-label);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .expense-table-actions-col {
+    width: auto;
+  }
+
+  .expense-table td.expense-table-actions {
+    justify-content: flex-end;
+  }
+
+  .expense-table td.expense-table-actions::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header-inner {
+    height: 64px;
+  }
+
+  .brand-name {
+    font-size: var(--fs-md);
+  }
+
+  .summary-card {
+    padding: var(--space-4);
+  }
+
+  .summary-card-value {
+    font-size: var(--fs-xl);
+  }
+
+  .confirm-dialog {
+    padding: var(--space-5);
+  }
+
+  .toast-region {
+    left: var(--space-4);
+    right: var(--space-4);
+    width: auto;
+    bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header-inner,
+  .site-header-actions,
+  .site-header .brand {
+    gap: var(--space-1);
+  }
+
+  .site-header .brand-mark {
+    display: none;
+  }
+
+  .site-header .brand-name {
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 1441px) {
+  .app-shell,
+  .site-header-inner,
+  .site-footer {
+    max-width: 1400px;
+  }
+}

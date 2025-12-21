@@ -1,0 +1,71 @@
+/* Expense Tracker - Animations */
+
+@keyframes expense-tracker-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes expense-tracker-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expense-tracker-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes expense-tracker-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.is-row-entering {
+  animation: expense-tracker-pop var(--duration-base) var(--ease-standard);
+}
+
+.is-row-leaving {
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.toast {
+  animation: expense-tracker-toast-in var(--duration-base) var(--ease-standard);
+}
+
+.animate-in {
+  animation: expense-tracker-fade-up var(--duration-slow) var(--ease-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
